@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>付俊云 Junyun Fu · 高光谱图像解混与遥感图像处理</title>
+  <meta name="description" content="付俊云，江西水利电力大学硕士研究生。研究方向为高光谱图像解混、遥感图像处理与深度学习。个人简介、学术论文、科研项目、实习经历、专利申请、获奖经历与综合能力。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v5q7 6 14 0v-5m3-1v6"/></symbol>
+    <symbol id="school" viewBox="0 0 24 24"><path d="M2 9h20L12 3 2 9Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.53-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.13c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm9 0v6h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5-10 5.4L2 7.5 12 2Zm-10 5.5v9L12 22l10-5.5v-9M12 13v9M7 5l10 5.5v9M17 5 7 10.5v9M2 12l10 5.5L22 12"/></symbol>
+    <symbol id="satellite" viewBox="0 0 24 24"><path d="m14 3 7 7-4 4-7-7 4-4ZM13 10l-3 3M6 10a7.1 7.1 0 0 0 8 8l-8-8Zm2 6-4 5h8M6 5l-3 3 3 3 3-3M19 14l-3 3 3 3 3-3Z"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.25"/><circle cx="5" cy="9" r="2.25"/><circle cx="19" cy="9" r="2.25"/><circle cx="5" cy="17" r="2.25"/><circle cx="19" cy="17" r="2.25"/><circle cx="12" cy="20" r="2.25"/><path d="m7 8 3-3m4 0 3 3M5 12v2m14-2v2m-12 4 3 1m4 0 3-1M7 10l10 6M7 16l10-6M12 7v10"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="mark.svg" width="38" height="38" alt="">Junyun Fu</a>
+      <nav id="navigation" aria-label="页面导航" data-label="Navigation">
+        <a href="#home" data-en="Home" aria-current="location">首页</a>
+        <a href="#papers" data-en="Publications">学术论文</a>
+        <a href="#projects" data-en="Projects">科研项目</a>
+        <a href="#practice" data-en="Internships">实习经历</a>
+        <a href="#patents" data-en="Patents">专利申请</a>
+        <a href="#awards" data-en="Honors">荣誉奖励</a>
+        <a href="#skills" data-en="Skills">综合能力</a>
+      </nav>
+      <div class="controls">
+        <button id="language" aria-label="Switch to English" data-label="切换至中文"><svg><use href="#globe"/></svg><span data-en="中文">EN</span></button>
+        <button id="theme" aria-label="深色模式" data-label="Dark mode" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+        <button id="toggle" aria-label="导航菜单" data-label="Menu" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="home">
+    <div class="hero">
+      <div class="wrap profile">
+        <img class="portrait" src="junyun-fu.webp" alt="付俊云 Junyun Fu" width="184" height="184">
+        <div class="intro">
+          <h1><span data-en="Junyun Fu">付俊云</span> <span data-en="付俊云">Junyun Fu</span></h1>
+          <p><svg><use href="#cap"/></svg><span data-en="Master’s student in Civil Engineering (Deep Learning)">硕士研究生 · 土木工程（深度学习）</span></p>
+          <p><svg><use href="#school"/></svg><span data-en="Jiangxi University of Water Resources and Electric Power">江西水利电力大学 · 交通与智能建造学院</span></p>
+          <div class="actions">
+            <a class="primary" href="Junyun-Fu-CV.pdf" download><svg><use href="#download"/></svg><span data-en="CV (Chinese)">下载简历</span></a>
+            <a href="#papers"><svg><use href="#paper"/></svg><span data-en="Papers">查看论文</span></a>
+            <a id="github-link" href="https://github.com/JunyunFu" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="overview">
+        <section class="about">
+          <h2 data-en="About me">关于我</h2>
+          <p data-en="I’m Junyun Fu. In September 2024, I began my master’s in civil engineering at the School of Transportation and Intelligent Construction, Jiangxi University of Water Resources and Electric Power.">你好，我是付俊云。2024 年 9 月，我进入江西水利电力大学交通与智能建造学院攻读土木工程硕士学位。</p>
+          <p data-en="I study hyperspectral unmixing and remote sensing image processing. A single wetland pixel can contain water, soil and vegetation. I collect field data and use deep learning to estimate the proportion of each material, even when its spectrum varies with the environment.">我研究<strong>高光谱图像解混</strong>和<strong>遥感图像处理</strong>。湿地影像的一个像元中，水体、土壤和植被可能同时出现。我在湿地采集数据，用深度学习估计各类地物所占的比例，研究环境引起的光谱变化如何影响估计结果。</p>
+        </section>
+        <section class="interests">
+          <h2 data-en="Research interests">研究方向</h2>
+          <ul>
+            <li><span class="icon"><svg><use href="#cube"/></svg></span><span data-en="Hyperspectral Unmixing">高光谱图像解混</span></li>
+            <li><span class="icon"><svg><use href="#satellite"/></svg></span><span data-en="Remote Sensing Image Processing">遥感图像处理</span></li>
+            <li><span class="icon"><svg><use href="#network"/></svg></span><span data-en="Deep Learning">深度学习</span></li>
+          </ul>
+        </section>
+      </div>
+      <dl class="bio">
+        <div><dt data-en="Study period">在读时间</dt><dd><span data-en="Sept 2024 – present">2024.09 至今</span></dd></div>
+        <div><dt data-en="Advisors">指导教师</dt><dd><span data-en="Shaoquan Zhang and Fan Li">张绍泉、李璠</span></dd></div>
+        <div><dt data-en="Email">电子邮箱</dt><dd><a href="mailto:18460050568@163.com">18460050568@163.com</a></dd></div>
+      </dl>
+      <section id="papers" class="block">
+        <div class="section-heading">
+          <h2 data-en="Publications">学术论文</h2>
+          <div class="filters" role="group" aria-label="论文筛选" data-label="Filter papers">
+            <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
+            <button data-filter="published" aria-pressed="false" data-en="Published (2)">已发表 (2)</button>
+            <button data-filter="submitted" aria-pressed="false" data-en="Submitted (2)">在投 (2)</button>
+          </div>
+        </div>
+        <div class="papers" aria-live="polite">
+          <article data-status="published">
+            <div class="year">2026<span data-en="Published">已发表</span></div>
+            <div>
+              <h3><a href="https://doi.org/10.1109/JSTARS.2026.3757161" target="_blank" rel="noopener">DFSDC-Net: Dual-Stream Frequency-Aware Structure–Detail Collaborative Modeling for Hyperspectral Unmixing <svg><use href="#external"/></svg></a></h3>
+              <p>Fan Li, <b>Junyun Fu</b>, Zhijian Huang*, Bowen Zhao, Chengzhi Deng*, Shengqian Wang, Baohua Zhang</p>
+              <cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>
+              <p class="metrics" data-en="Second author, with my advisor as first author · CAS SCI Tier 2 · IF 6.3">导师第一作者，我为第二作者 · 中科院 SCI 二区 · IF 6.3</p>
+            </div>
+          </article>
+          <article data-status="published">
+            <div class="year">2026<span data-en="Published">已发表</span></div>
+            <div>
+              <h3><a href="https://doi.org/10.1016/j.infrared.2026.106872" target="_blank" rel="noopener">Residual-guided dual-spatial weighted sparse NMF for robust blind spectral unmixing <svg><use href="#external"/></svg></a></h3>
+              <p>Shaoquan Zhang*, Xinyi Zhou, Kexing Li, <b>Junyun Fu</b>, Xiyu Chen, Jiaqiang Zhou, Pengfei Lai, Fan Li, Chengzhi Deng, Shengqian Wang</p>
+              <cite>Infrared Physics &amp; Technology, 159, 106872</cite>
+              <p class="metrics" data-en="Fourth author · CAS SCI Tier 2 · IF 3.8">第四作者 · 中科院 SCI 二区 · IF 3.8</p>
+            </div>
+          </article>
+          <article data-status="submitted">
+            <div class="year">2026<span data-en="Submitted">投稿中</span></div>
+            <div>
+              <h3>SGU-Mamba: A Semantically Guided Mamba Network for Hyperspectral Unmixing With Endmember Variability</h3>
+              <p><b>Junyun Fu</b>, Fan Li, Shaoquan Zhang, Lianhui Liang</p>
+              <cite>Expert Systems with Applications</cite>
+              <p class="metrics" data-en="First author · CAS SCI Tier 1 Top · IF 9.4">第一作者 · 中科院 SCI 一区 Top · IF 9.4</p>
+            </div>
+          </article>
+          <article data-status="submitted">
+            <div class="year">2026<span data-en="In revision">一审返修</span></div>
+            <div>
+              <h3>Blind Hyperspectral Unmixing via Reconstruction Discrepancy Feedback Attention Enhancement and Spectral Similarity Graph Guidance</h3>
+              <p>Shaoquan Zhang*, Zhijian Huang, <b>Junyun Fu</b>, Chendong Xia, Lianhui Liang, Fan Li, Chengzhi Deng, Shengqian Wang, Antonio Plaza</p>
+              <cite>IEEE Transactions on Geoscience and Remote Sensing</cite>
+              <p class="metrics" data-en="Third author · CAS SCI Tier 1 Top · IF 9.4">第三作者 · 中科院 SCI 一区 Top · IF 9.4</p>
+            </div>
+          </article>
+        </div>
+        <p class="note" data-en="* Corresponding author. Journal tiers and impact factors are the figures listed in my CV.">* 通讯作者。期刊分区与影响因子采用个人简历中的数据。</p>
+      </section>
+      <section id="projects" class="block">
+        <h2 data-en="Research projects">科研项目</h2>
+        <div class="jump-links">
+          <a href="#grants" data-en="Research grants (9)">纵向课题（9 项）</a>
+          <a href="#industry" data-en="Industry collaborations (2)">横向课题（2 项）</a>
+        </div>
+        <div id="grants" class="project-group">
+          <h3 class="group-title" data-en="Research grants">纵向课题</h3>
+        <article>
+          <div class="period"><time>2024.01 – 2027.12</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Robust tensor models for deep hyperspectral unmixing and fine-grained wetland vegetation classification">鲁棒张量模型驱动的高光谱深度解混及其典型湿地植被精细分类应用研究</h3>
+            <small data-en="National Natural Science Foundation of China">国家自然科学基金项目</small>
+            <p data-en="I collect field data in wetlands, develop deep unmixing models, run simulations and test performance. I co-authored one published paper on this work.">负责湿地实地数据采集、深度解混模型构建、算法仿真及性能测试等工作。已发表相关论文 1 篇。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2024.01 – 2027.12</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Blind deconvolution for nonlinear deep hyperspectral unmixing with endmember variability">基于盲解卷积的端元变异高光谱图像非线性深度解混研究</h3>
+            <small data-en="National Natural Science Foundation of China">国家自然科学基金项目</small>
+            <p data-en="I help develop, implement and validate the models. I co-authored one published paper on this work.">参与模型建立、代码编写及实验验证等工作。已发表相关论文 1 篇。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2023.01 – 2025.12</time><span class="progress" data-en="Completed">已结题</span></div>
+          <div>
+            <h3 data-en="Deep tensor unmixing for monitoring changes in the Poyang Lake wetlands">高光谱深度张量解混及其鄱阳湖湿地动态监测应用研究</h3>
+            <small data-en="Key Program, Natural Science Foundation of Jiangxi Province">江西省自然科学基金重点项目</small>
+            <p data-en="I helped prepare the scientific report and project review documents.">参与科技报告及项目验收材料撰写。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2023.01 – 2025.12</time><span class="progress" data-en="Completed">已结题</span></div>
+          <div>
+            <h3 data-en="Deep tensor unmixing of hyperspectral remote sensing images with nonlinear effects">非线性效应高光谱遥感图像深度张量解混研究</h3>
+            <small data-en="Jiangxi Provincial Program for Academic and Technical Leaders">江西省主要学科学术和技术带头人培养计划</small>
+            <p data-en="I compiled experimental results and research outputs and helped write the technical report and project completion documents.">负责实验结果整理与科研成果汇总，参与技术研究报告及项目结题材料的撰写。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2026.07 – 2028.07</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Semi-supervised enhancement and cross-resolution detection of small, dim targets in remote sensing imagery using deep networks">深度网络遥感图像弱小目标半监督增强与跨分辨率检测方法研究</h3>
+            <small data-en="General Program, Natural Science Foundation of Jiangxi Province">江西省自然科学基金面上项目</small>
+            <p data-en="I collect remote sensing images, build datasets and review the literature. I also contribute to model design, algorithm implementation and performance testing.">负责部分遥感图像数据收集、数据集构建及文献调研，参与深度学习模型设计、算法实现及性能测试。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2023.07 – 2025.06</time><span class="progress" data-en="Completed">已结题</span></div>
+          <div>
+            <h3 data-en="Deep nonlinear unmixing of hyperspectral remote sensing images using blind deconvolution">高光谱遥感图像盲解卷积深度非线性解混研究</h3>
+            <small data-en="General Program, Natural Science Foundation of Jiangxi Province">江西省自然科学基金面上项目</small>
+            <p data-en="I helped organize experimental results and prepare the final project review documents.">参与实验结果整理及项目验收材料的撰写。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2023.01 – 2024.12</time><span class="progress" data-en="Completed">已结题</span></div>
+          <div>
+            <h3 data-en="Deep autoencoders for nonlinear hyperspectral unmixing with variable endmembers">深度自编码器端元可变高光谱图像非线性解混研究</h3>
+            <small data-en="General Program, Natural Science Foundation of Jiangxi Province">江西省自然科学基金面上项目</small>
+            <p data-en="I helped organize research outputs, experimental data and documents for the final review.">协助整理项目科研成果、实验数据及结题验收材料。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2025.06 – 2027.06</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Identifying and supporting disciplines with ESI potential using academic niche theory, citation networks and growth curves">学科生态位理论框架下的ESI潜力学科识别模型构建与动态培育机制研究——基于引文网络与生长曲线分析</h3>
+            <small data-en="Jiangxi Provincial Graduate Innovation Fund">江西省研究生创新专项资金项目</small>
+            <p data-en="I collect and clean bibliographic data from multiple sources, analyze the data and write visualization software. I also help build citation networks and models for predicting the potential of academic disciplines.">负责多源文献数据收集、数据清洗、统计分析及可视化程序编写，参与引文网络构建与学科潜力预测模型建立。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2025.06 – 2027.06</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Underwater target detection using deep autoencoders for hyperspectral remote sensing image unmixing">基于深度自编码器高光谱遥感图像解混的水下目标探测研究</h3>
+            <small data-en="Graduate Innovation Program, Jiangxi University of Water Resources and Electric Power">江西水利电力大学研究生创新计划项目</small>
+            <p data-en="I help collect and process experimental data, develop deep unmixing models, run simulations and evaluate detection performance.">参与实验数据采集与处理、深度解混模型构建、算法仿真及目标探测性能测试等工作。</p>
+          </div>
+        </article>
+        </div>
+        <div id="industry" class="project-group">
+          <h3 class="group-title" data-en="Industry collaborations">横向课题</h3>
+        <article>
+          <div class="period"><time>2021.10 – 2025.06</time><span class="progress" data-en="Completed">已完成</span></div>
+          <div>
+            <h3 data-en="Development and application of a fine-grained automatic recognition system for construction projects">面向建筑工程精细化自动识别系统开发及应用</h3>
+            <small data-en="Guangzhou Construction Co., Ltd. (Fortune Global 500)">广州建筑股份有限公司（世界500强）</small>
+            <p data-en="I helped test the system and write the technical report and final review documents.">参与系统测试、技术研究报告及项目验收材料撰写。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2024.01 – 2026.12</time><span class="progress" data-en="Ongoing">在研</span></div>
+          <div>
+            <h3 data-en="Monitoring and early warning of water inflow in foundation pits">基坑工程涌水监测与预警关键技术研究课题</h3>
+            <small data-en="Guangzhou Construction Group Co., Ltd. (Fortune Global 500)">广州建筑集团有限公司（世界500强）</small>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="practice" class="block">
+        <h2 data-en="Internships">实习经历</h2>
+        <article>
+          <div class="period"><time>2026.03 – 2026.05</time></div>
+          <div>
+            <h3 data-en="High-precision visual inspection and localization of wafer defects">晶圆缺陷高精度视觉检测与精准定位关键技术研发</h3>
+            <small data-en="A company in Quanzhou">泉州某有限公司</small>
+            <p data-en="I helped organize wafer microscopy images and verify annotations. I reproduced a high-resolution deep neural network, localized defect boundaries and tested algorithm performance. I also helped analyze errors in complex scenes and compile experimental results.">参与晶圆显微图像数据整理与标注核查，开展高分辨率深度网络模型复现、缺陷边界定位及算法性能测试，参与复杂场景误差分析与实验结果整理。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2026.03 – 2026.09</time></div>
+          <div>
+            <h3 data-en="On-site AI interactions and mini program development for Maren Qifeng Scenic Area">马仁奇峰景区 AI 实景互动与小程序开发</h3>
+            <small data-en="A company in Quanzhou">泉州某有限公司</small>
+            <p data-en="I helped develop and test a mini program for a story-driven game at the scenic area. I helped integrate story missions, a points system, AI group photos and virtual outfit changes. I also tested how the online features worked with activities at locations around the site.">参与景区 AI 实景剧本游小程序开发与功能测试，协助剧情任务、积分交互及 AI 合影、智能换装等功能接入，参与线上功能与线下任务点的联调验证。</p>
+          </div>
+        </article>
+        <article>
+          <div class="period"><time>2026.10 – 2026.12</time></div>
+          <div>
+            <h3 data-en="Slit-scan visual inspection system for a production line">产线狭缝视觉检测系统</h3>
+            <small data-en="A company in Quanzhou">泉州某有限公司</small>
+            <p data-en="I helped capture and stitch images of moving parts using slit-scan imaging. I estimated displacement between image strips, blended overlapping regions and reconstructed images of individual parts. I also assisted with model inference and tested communication with the host computer.">参与狭缝成像条件下的图像采集与运动图像拼接，开展条带位移估计、重叠区域融合及单件图像重建，协助模型推理与上位机通信联调。</p>
+          </div>
+        </article>
+      </section>
+      <section id="patents" class="block">
+        <h2 data-en="Patent applications">专利申请</h2>
+        <article>
+          <time>2026</time>
+          <div>
+            <h3 data-en="Blind hyperspectral unmixing with spatial attention and nonlocal graph constraints">融合空间注意力与非局部图约束的高光谱盲解混方法</h3>
+            <p><span data-en="Principal inventor">主要发明人</span> · <span data-en="Invention patent application">发明专利申请号</span> 2026118988441</p>
+          </div>
+        </article>
+        <article>
+          <time>2026</time>
+          <div>
+            <h3 data-en="Mineral identification and unmixing with physics awareness and dual-path adaptive gating">一种基于物理感知与双路径自适应门控矿物识别解混方法</h3>
+            <p><span data-en="Principal inventor">主要发明人</span> · <span data-en="Invention patent application">发明专利申请号</span> 2026117942224</p>
+          </div>
+        </article>
+      </section>
+      <section id="awards" class="block">
+        <h2 data-en="Competitions and honors">竞赛与荣誉奖励</h2>
+        <p class="totals" data-en="3 national awards, 5 provincial awards and honors, and 10 university awards">国家级奖项 3 项，省级奖项与荣誉 5 项，校级奖项 10 项</p>
+        <article>
+          <time>2026</time>
+          <div><h3 data-en="15th Challenge Cup National College Student Entrepreneurship Competition">第十五届“挑战杯”中国大学生创业计划竞赛</h3><p data-en="Team position 4 of 13">团队排名 4/13</p></div>
+          <strong data-en="National third prize">国家级三等奖</strong>
+        </article>
+        <article>
+          <time>2026</time>
+          <div><h3 data-en="15th China Construction Bank Challenge Cup National College Student Entrepreneurship Competition">第十五届“挑战杯”建设银行中国大学生创业计划竞赛</h3><p data-en="Team position 3 of 15">团队排名 3/15</p></div>
+          <strong data-en="Provincial second prize">省级二等奖</strong>
+        </article>
+        <article>
+          <time>2026</time>
+          <div><h3 data-en="15th Challenge Cup Jiangxi College Student Entrepreneurship Competition">第十五届“挑战杯”江西省大学生创业计划竞赛</h3><p data-en="Team position 5 of 15">团队排名 5/15</p></div>
+          <strong data-en="Provincial silver award">省级银奖</strong>
+        </article>
+        <article>
+          <time>2025, 2026</time>
+          <div><h3 data-en="Provincial Graduate Academic Scholarship (twice)">研究生省级学业奖学金（2项）</h3></div>
+          <strong data-en="Provincial honor">省级荣誉</strong>
+        </article>
+        <article>
+          <time>2025</time>
+          <div><h3 data-en="19th Challenge Cup Jiangxi College Student Extracurricular Science and Technology Competition">第十九届“挑战杯”江西省大学生课外学术科技作品竞赛</h3><p data-en="Deputy team lead · Team position 2 of 8">第二负责人 · 团队排名 2/8</p></div>
+          <strong data-en="Provincial second prize">省级二等奖</strong>
+        </article>
+        <article>
+          <time>2025</time>
+          <div><h3 data-en="IEEE GRSS Hyperspectral CubeSat Payload Design Competition (two awards)">IEEE GRSS 高光谱立方体卫星载荷设计大赛（2项）</h3><p data-en="Team position 3 of 4">团队排名 3/4</p></div>
+          <strong data-en="National third prize">国家级三等奖</strong>
+        </article>
+      </section>
+      <section id="skills" class="block">
+        <h2 data-en="Skills and qualifications">综合能力</h2>
+        <article>
+          <h3 data-en="Academic writing">学术写作</h3>
+          <p data-en="I am familiar with Chinese and international journal guidelines and submission processes, as well as grant proposal requirements. I review and synthesize research literature.">我熟悉国内外期刊的投稿流程与写作规范，了解课题申报书的撰写要求，能快速阅读、梳理和归纳相关文献。</p>
+        </article>
+        <article>
+          <h3 data-en="Research tools">研究工具</h3>
+          <p data-en="I use PyCharm, Office and MATLAB, program in Python and Java, and work with PyTorch and Spring Boot.">我熟练使用 PyCharm、Office 和 MATLAB，掌握 Python 和 Java，熟悉 PyTorch 和 Spring Boot 框架。</p>
+        </article>
+        <article>
+          <h3 data-en="AI applications">AI 应用</h3>
+          <p data-en="I use ChatGPT and Codex to assist with programming. I integrate language model APIs, build agents, develop skills, create knowledge bases and design automated workflows to solve practical problems.">我熟练使用 ChatGPT 和 Codex 辅助编程，能调用大模型 API、构建智能体、开发 Skill、搭建知识库和设计自动化工作流，解决实际应用中的问题。</p>
+        </article>
+        <article>
+          <h3 data-en="Personal strengths">个人能力</h3>
+          <p data-en="I enjoy research, communicate clearly and coordinate team activities. I analyze problems, persist with difficult questions and explore new approaches.">我善于沟通和组织协调，注重分析和解决问题。我热爱科研，愿意花时间钻研难题，也乐于尝试新方法。</p>
+        </article>
+        <article>
+          <h3 data-en="English">外语水平</h3>
+          <p data-en="Passed the College English Test, Band 4 (CET-4).">已通过全国大学英语四级考试（CET-4）。</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Junyun Fu</span>
+      <a class="credit" href="https://science.nasa.gov/earth/earth-observatory/parched-poyang-lake-150285/" target="_blank" rel="noopener" data-en="Lake Poyang · Joshua Stevens / NASA Earth Observatory · Landsat 8 / USGS">鄱阳湖影像 · Joshua Stevens / NASA Earth Observatory · Landsat 8 / USGS</a>
+      <a href="#home"><span data-en="Back to top">返回顶部</span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
